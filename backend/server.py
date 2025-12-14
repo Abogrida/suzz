@@ -11,6 +11,11 @@ import socket
 import threading
 import time
 
+# Add current directory to sys.path to resolve imports like 'from db'
+current_dir = os.path.dirname(os.path.abspath(__file__))
+if current_dir not in sys.path:
+    sys.path.append(current_dir)
+
 # Import routers
 # Import routers (Moved below app creation to avoid circular imports)
 # from api import admin, categories, products, orders, tables, settings, invoices, shifts, additions, printing, backup
